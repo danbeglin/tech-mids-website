@@ -75,28 +75,37 @@
   Fill them out with the right edge cases.
 -->
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- What happens when data is empty, slow to load, or fails to fetch (loading, empty, and error states)?
+- How does the interface behave across narrow mobile, tablet, and wide desktop viewports?
+- How does a keyboard-only or screen-reader user navigate focus, validation errors, and interactive controls?
 
 ## Requirements *(mandatory)*
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
+  Fill them out with the right functional, UX, and accessibility requirements
+  aligned with .specify/memory/constitution.md.
 -->
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST [specific capability, e.g., "render reusable event cards from typed data"]
+- **FR-002**: System MUST [specific capability, e.g., "validate registration inputs before submission"]
+- **FR-003**: Users MUST be able to [key interaction, e.g., "filter sessions using keyboard and pointer controls"]
+- **FR-004**: System MUST provide immediate visual feedback on [user actions, e.g., "button clicks, form submissions, and toggles via disabled/busy/optimistic states"]
+- **FR-005**: System MUST explicitly render loading, empty, error, and success states for [interactive/asynchronous view]—never leaving a blank screen
 
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+### UI Consistency, Responsiveness & Accessibility *(mandatory)*
+
+- **UX-001 (Design Tokens)**: All styling MUST consume centralized CSS custom properties/theme tokens with zero hardcoded hex values, pixel spacing, or font sizes.
+- **UX-002 (Mobile-First Responsive)**: Views MUST render cleanly across mobile, tablet, and desktop viewports using relative units and Flexbox/Grid.
+- **A11Y-001 (Semantic & Keyboard)**: Views MUST use semantic HTML elements (`<button>`, `<nav>`, `<main>`, `<label>`) with full keyboard operability and visible focus indicators.
+- **A11Y-002 (ARIA & Contrast)**: Views MUST meet WCAG 2.1 AA contrast ratios and include descriptive `aria-label` or `alt` attributes on all icons, inputs, and media.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -126,6 +135,6 @@
 -->
 
 - [Assumption about target users, e.g., "Users have stable internet connectivity"]
-- [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
+- [Assumption about scope boundaries, e.g., "Offline mode is out of scope for v1"]
 - [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
 - [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]

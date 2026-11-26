@@ -18,29 +18,32 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., TypeScript 5.x (strict mode), HTML5, CSS3 or NEEDS CLARIFICATION]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Primary Dependencies**: [e.g., Minimal UI runtime, native browser APIs, CSS custom properties — justify external UI/state libraries per YAGNI or NEEDS CLARIFICATION]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Storage**: [if applicable, e.g., Browser localStorage/sessionStorage, REST/GraphQL API, static assets, or N/A]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: [e.g., Vitest + Testing Library, Playwright E2E (user-centric behavior tests) or NEEDS CLARIFICATION]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Target Platform**: [e.g., Modern evergreen browsers across mobile, tablet, and desktop viewports]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Project Type**: [e.g., frontend-web-app / static-web-site / design-system or NEEDS CLARIFICATION]
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Performance Goals**: [domain-specific, e.g., 60 fps interactions, minimal JS bundle, fast Core Web Vitals or NEEDS CLARIFICATION]
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
+**Constraints**: [e.g., WCAG 2.1 AA contrast & keyboard navigation, centralized design tokens only, mobile-first Flexbox/Grid layout]
 
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: [domain-specific, e.g., number of views, reusable pure UI components, interactive flows or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **I. UI Architecture & Component Design**: Presentation components are small, single-responsibility, pure, and decoupled from data-fetching/state; native browser APIs and semantic HTML are used first (YAGNI); layouts are mobile-first using relative units and Flexbox/Grid.
+- [ ] **II. User Experience & Visual Consistency**: All colors, spacing, and typography reference centralized CSS variables/theme tokens (zero hardcoded magic values); loading, empty, error, and success states are explicitly designed; every user action provides instant visual feedback.
+- [ ] **III. Accessibility (a11y) (NON-NEGOTIABLE)**: Semantic HTML landmarks/controls (`<button>`, `<nav>`, `<main>`, `<label>`) are used; full keyboard navigation and visible focus rings are specified; WCAG 2.1 AA contrast ratios and descriptive `aria-label`/`alt` attributes are enforced.
+- [ ] **IV. Code Quality & User-Centric Testing**: Strict static typing covers all component props, events, and state models; planned component and E2E tests verify user-visible behavior rather than internal implementation details.
 
 ## Project Structure
 
@@ -65,17 +68,17 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [REMOVE IF UNUSED] Option 1: Single frontend project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── components/          # Pure, reusable single-responsibility UI components
+├── pages/               # View containers / route-level composition
+├── state/               # Decoupled state & data-fetching logic (if needed)
+├── styles/              # Centralized CSS custom properties / theme tokens
+└── types/               # Strict static type definitions for props, events & models
 
 tests/
-├── contract/
-├── integration/
-└── unit/
+├── components/          # User-centric component behavior tests
+└── e2e/                 # End-to-end user journey, responsive & a11y tests
 
 # [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
